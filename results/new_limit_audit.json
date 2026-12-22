@@ -1,0 +1,22 @@
+{
+  "centered_identity_integer_checks": 1677,
+  "heterogeneous_trace_formula": 3067.566269100545,
+  "independent_Kronecker_quadratic_form_evaluation": 3067.566269100545,
+  "heterogeneous_mc_pairs": 20000,
+  "heterogeneous_mc_mean": 3016.257879469378,
+  "heterogeneous_mcse": 34.75430296254715,
+  "heterogeneous_mc_z": -1.476317614151524,
+  "centered_Frobenius_ensemble_slope_w126": 0.9996234385048051,
+  "status": "completed",
+  "configuration_sha256": "9521b89adc91386543f397c97fe030e4ba1e0266a8c0c99b6635eb4654ecec40",
+  "source_sha256": "b8f6b9fb728aba2b69f0a3667f0a1299630becc09e436648f0ef8f8a28261756",
+  "elapsed_seconds": 6.261193465999895,
+  "complete_independent_replications": 1000,
+  "finite_window_paths": 4000,
+  "coupling": "Entering/leaving samples shared across all windows and limit; common blocks independent between window lengths.",
+  "exact_distribution": "Common block of m=w\u2212M+1 iid N(0,I) observations: sum=sqrt(m)z; centered scatter=T T^T independently, T_ii^2~chi2(m\u22121\u2212i), T_ij~N(0,1) fori>j; raw second moment=scatter+zz^T.",
+  "data_file": "results/new_limit_inputs.npz",
+  "parameter_selection": "None; fixed configuration locked before first numerical run.",
+  "reserved_empirical_observations_used": 0,
+  "completed_utc": "2026-12-03T16:47:25.170316+00:00"
+}

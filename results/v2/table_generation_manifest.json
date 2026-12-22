@@ -1,0 +1,14 @@
+{
+  "script_sha256": "ba9a5bd8c993dea69d5d61424403d43581ae5f18561b8bafec9c9948ec185661",
+  "input_sha256": {
+    "joint_summary.csv": "ac418010125920dba80da153fdb5ae7a9189ad18413599929fae2b98a6926a93",
+    "finite_calibration_summary.csv": "2969540279c7196002a3cfdd2367d7ff2b60da5ee510ad3f159ecf3f5ee3958f",
+    "permutation_summary.csv": "80ef22e8d42149b92fccca4faba32dac077602c9156c457782c605433ec608fa"
+  },
+  "output_sha256": {
+    "table_joint_inference_v2.tex": "2e37f5fb8f64f01b73980b134ebd20921f700d3f4898f47c442ae0dc5202921a",
+    "table_finite_calibration_v2.tex": "e90ebc3c651a2188956fbe6d47f1849a7214c556e9f9bae1b6548a322f813d5e",
+    "table_permutation_v2.tex": "821e3347740dd0fab0dbb86859f72714b1e0bf8d0071d35fd8622544b08796e9"
+  },
+  "description": "All fixed-design rows retained; no simulations rerun; plots copied from their original generator outputs."
+}

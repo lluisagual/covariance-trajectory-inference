@@ -1,0 +1,85 @@
+{
+  "experiment": "paired_actual_lw_joint_transfer_v2",
+  "started_utc": "2026-12-03T21:16:35.507671+00:00",
+  "completed_utc": "2026-12-03T21:17:07.690032+00:00",
+  "elapsed_seconds": 32.18235308300018,
+  "config_path": "config/lw_transfer_v2.json",
+  "config_sha256": "2c23d3dfc6a1895e8202efd95a5596bd3344170e161d04e81696286257ab85a2",
+  "config_unchanged": true,
+  "script_sha256": "ab4f0ae26f68eafd058e3c520598c87954373e2106251617783e579ea4ba2297",
+  "inference_api_sha256_used": "4f93b4da7a55830f4d7df065a692b593dd3efe565022881f60bb8ffe31f3cf63",
+  "inference_api_unchanged_during_execution": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "replications": 1200,
+  "expected_replications": 1200,
+  "covariance": [
+    [
+      0.9140759238962055,
+      -0.4234240761037946,
+      0.029166666666666546,
+      -0.04583333333333315,
+      0.006757409437127999,
+      -0.030742590562871597
+    ],
+    [
+      -0.4234240761037946,
+      1.3666666666666671,
+      -0.49842407610379474,
+      0.08175740943712803,
+      -0.08333333333333372,
+      0.00675740943712687
+    ],
+    [
+      0.029166666666666546,
+      -0.49842407610379474,
+      1.4192574094371282,
+      -0.5359240761037943,
+      0.08175740943712798,
+      -0.04583333333333157
+    ],
+    [
+      -0.04583333333333315,
+      0.08175740943712803,
+      -0.5359240761037943,
+      1.4192574094371284,
+      -0.4984240761037951,
+      0.029166666666664932
+    ],
+    [
+      0.006757409437127999,
+      -0.08333333333333372,
+      0.08175740943712798,
+      -0.4984240761037951,
+      1.3666666666666671,
+      -0.42342407610379257
+    ],
+    [
+      -0.030742590562871597,
+      0.00675740943712687,
+      -0.04583333333333157,
+      0.029166666666664932,
+      -0.42342407610379257,
+      0.9140759238962031
+    ]
+  ],
+  "population_anisotropy": 2.648333333333335,
+  "population_effective_dimension": 18.24137931034483,
+  "population_asymptotic_sigma": 0.3856199139481136,
+  "description": "Same covariance-standardized elliptical t5 returns feed the exact centered sample and actual centered LW prefix-moment paths. No jitter or eigenvalue clipping. No overlapping-window return tensors are materialized. Numerical validation is not a proof.",
+  "outputs": {
+    "lw_transfer_paths.csv": {
+      "bytes": 377051,
+      "sha256": "0b252849102008bb8823e1a3289ed3eaea31961d2113eaadf48f75cb9df35468"
+    },
+    "lw_transfer_summary.csv": {
+      "bytes": 2428,
+      "sha256": "bc01dfe0f206e4ee881744d6e3a586c8e4a60fad95597424f8c8ec1ea018544b"
+    },
+    "lw_transfer_inference_api_snapshot.py": {
+      "bytes": 8920,
+      "sha256": "4f93b4da7a55830f4d7df065a692b593dd3efe565022881f60bb8ffe31f3cf63"
+    }
+  }
+}

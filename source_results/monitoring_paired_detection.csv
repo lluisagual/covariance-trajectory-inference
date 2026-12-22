@@ -1,0 +1,13 @@
+alternative,calibration,comparison,n,power_difference,ci95_low,ci95_high,primary_comparison
+abrupt_moderate,Gaussian,AI slope minus AI displacement20,1000,-0.129,-0.161025,-0.097,False
+abrupt_moderate,Composite,AI slope minus AI displacement20,1000,0.0,0.0,0.0,False
+abrupt_large,Gaussian,AI slope minus AI displacement20,1000,-0.004,-0.016,0.008,False
+abrupt_large,Composite,AI slope minus AI displacement20,1000,0.0,0.0,0.0,False
+smooth20_moderate,Gaussian,AI slope minus AI displacement20,1000,-0.127,-0.158,-0.096,False
+smooth20_moderate,Composite,AI slope minus AI displacement20,1000,0.0,0.0,0.0,False
+smooth60_moderate,Gaussian,AI slope minus AI displacement20,1000,-0.077,-0.107,-0.048,True
+smooth60_moderate,Composite,AI slope minus AI displacement20,1000,0.0,0.0,0.0,False
+recurrent_moderate,Gaussian,AI slope minus AI displacement20,1000,-0.003,-0.026,0.019,False
+recurrent_moderate,Composite,AI slope minus AI displacement20,1000,0.0,0.0,0.0,False
+smooth60_student5,Gaussian,AI slope minus AI displacement20,1000,0.095,0.062,0.128,False
+smooth60_student5,Composite,AI slope minus AI displacement20,1000,0.01,0.002,0.019,False

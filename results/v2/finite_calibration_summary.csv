@@ -1,0 +1,5 @@
+method,replications,rejections,rejection_rate,wilson95_low,wilson95_high,nominal_level,scenario,null_valid,window,increments,dimension,reference_replicates,independent_banks,experiment_seconds
+asymptotic_known_gaussian,600,62,0.10333333333333333,0.08144748881477896,0.1302661273227569,0.05,iid_gaussian,True,126,59,6,199,True,110.338969808
+asymptotic_tangent_studentized,600,23,0.03833333333333333,0.025677277815960083,0.0568633594533569,0.05,iid_gaussian,True,126,59,6,199,True,110.338969808
+exact_mc_raw_slope,600,30,0.05,0.03524526778459468,0.07048026312773596,0.05,iid_gaussian,True,126,59,6,199,True,110.338969808
+exact_mc_studentized,600,32,0.05333333333333334,0.038029103590111496,0.07432068264879449,0.05,iid_gaussian,True,126,59,6,199,True,110.338969808

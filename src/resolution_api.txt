@@ -1,0 +1,155 @@
+RESOLUTION CERTIFICATE API
+==========================
+
+Purpose
+-------
+resolution.py evaluates the deterministic, observed-profile enclosure in the
+paper. It accepts a complete observed SPD matrix path and simultaneous error
+bounds supplied by the caller. It does not estimate a covariance model, select
+the bounds, choose a confidence level, or infer a universal Hurst exponent.
+
+The module depends only on NumPy and the accompanying core.py. From the project
+root, import it as:
+
+    from src.resolution import certify_covariance_path, lag_coefficients
+
+Alternatively put src on PYTHONPATH and import from resolution. No installation
+or experiment rerun is necessary.
+
+Main call
+---------
+    result = certify_covariance_path(
+        observed, [1, 2, 5, 10], frobenius_error=epsilon, metric="ai"
+    )
+
+observed has shape (M,n,n), with M>=3. Its real, finite matrices must be exactly
+symmetric as stored and strictly positive definite. No symmetrization, diagonal
+jitter, eigenvalue floor, or positive profile floor is silently applied. A
+caller who deliberately changes an estimator must supply bounds for the actual
+matrix path passed to this function. Exact symmetry is intentionally checked;
+roundoff asymmetry must be handled explicitly by the caller, with the appropriate
+error interpretation. Eigenvalue and Cholesky checks must both pass.
+
+The integer lags must be distinct, positive, smaller than M, and number at least
+two. Their input order is preserved. At lag ell the function averages all M-ell
+squared distances between observed[i] and observed[i+ell]. It fits an OLS slope
+against log lag with an intercept. Multiplying every physical lag by one common
+sampling interval does not change this slope. Arbitrary physical lag grids and
+selected pair subsets are outside this compact API.
+
+metric="ai" uses the affine-invariant SPD distance; metric="le" uses the
+log-Euclidean SPD distance. If the matrices are correlations, the metric is the
+ambient SPD distance. A Frobenius covariance error must first be converted to
+an error for the normalized matrices if the submitted path consists of
+correlations. The function does not perform that conversion automatically.
+
+Choose exactly one supplied-error argument:
+
+1. frobenius_error is a finite nonnegative scalar (one uniform bound) or a
+   length-M vector. Its meaning is
+
+       ||observed[i] - latent[i]||_F <= epsilon[i] for every i.
+
+   With a[i] = lambda_min(observed[i]), the module uses
+
+       eta[i] = -log(1 - epsilon[i]/a[i]).
+
+   This bounds either AI or LE pointwise error. The function conservatively
+   returns uncertified if any epsilon[i] >= a[i]. A latent SPD path may still
+   satisfy a useful geometric bound in such a case; the Frobenius conversion
+   alone does not provide it.
+
+2. geometric_error is a finite nonnegative scalar or length-M vector whose
+   meaning is directly
+
+       d_metric(observed[i], latent[i]) <= eta[i] for every i.
+
+   It bypasses the spectral conversion. A bound for one metric must not be
+   reused for another without justification. Observed matrices still undergo
+   the same SPD checks.
+
+Both forms assume an SPD latent path. Supplied errors concern whole observed
+matrices, including all sampling, smoothing, shrinkage and other processing
+effects that need to be covered for the intended target.
+
+Certificate calculation
+-----------------------
+Let b[ell] be the observed root-MSD. Define
+
+    e[ell] = sqrt(mean_i (eta[i] + eta[i+ell])**2).
+
+The latent root-MSD lies between max(b[ell]-e[ell],0) and b[ell]+e[ell]. The
+maximum with zero is the mathematical nonnegative-distance restriction, not an
+artificial positive floor. When every lower bound is strictly positive, the
+module squares the bounds in logarithmic form, then applies the signed OLS
+coefficients. In floating-point evaluation it uses log1p of the relative
+root-profile uncertainty and adds the signed changes to the observed slope;
+a zero supplied error consequently returns that same observed slope exactly.
+The resulting interval contains the latent finite-lag slope on
+the supplied-bound event. It does not assert that every value in this interval
+is jointly attainable by a latent matrix path.
+
+Result fields
+-------------
+Every result is a plain dictionary of JSON-compatible scalars, lists and None:
+
+  status                    "certified" or "uncertified"
+  reason                    one of the values described below
+  metric, bound_type         chosen geometry and supplied-error interpretation
+  supplied_error            input bound expanded to length M
+  lags, coefficients        retained integer lags and OLS coefficients
+  observed_min_eigenvalues  one observed spectral floor per matrix
+  observed_profile          mean squared distance at each lag
+  observed_root_profile     square roots of observed_profile
+  observed_slope            fitted slope, or None if an observed profile is zero
+  point_error_bound         converted or supplied length-M metric errors
+  root_profile_error_bound  lagwise e values
+  root_profile_lower        nonnegative latent root-profile lower bounds
+  root_profile_upper        latent root-profile upper bounds
+  slope_interval            [lower,upper] only for a certified result; else None
+  unresolved_lags           lags with zero root-profile lower bound
+  failed_matrix_indices     zero-based indices failing the Frobenius conversion
+  numerical_error           a numerical failure message, otherwise None
+
+Unavailable diagnostics are None. Empty failure lists mean there are no such
+reported failures, not that every other stage succeeded. Reasons are:
+
+  positive_profile_lower_bounds  certified, conditional on the supplied errors
+  insufficient_spectral_margin   epsilon[i] >= observed floor at some matrix
+  unresolved_profile            one or more root-profile lower bounds are zero
+  numerical_failure             finite-precision distance/enclosure computation
+                                failed; no matrix or profile was repaired
+
+Malformed inputs, invalid lags, non-SPD matrices, and negative or nonfinite
+bounds raise ValueError. An uncertified result is not proof that the latent
+slope is undefined; it says this calculation did not establish a finite slope
+interval. A constant observed path with zero supplied error has zero profiles
+and correctly returns an unresolved result without adding a log epsilon.
+
+Interpretation and numerical limits
+-----------------------------------
+The mathematical enclosure is conditional on the supplied simultaneous bounds.
+If they hold on an event of probability >=1-delta, then the probability of
+issuing an invalid interval is at most delta. This does not imply 1-delta
+coverage conditional on issuing an interval. Random data-derived bounds require
+their own justification; this function supplies none.
+
+The implementation evaluates the analytical certificate in standard double
+precision; it is not a verified-arithmetic proof engine. It does not claim a
+rigorous outward-rounding guarantee near machine precision. Exactly identical
+matrix pairs are evaluated as zero distance, including for the AI metric, to
+avoid roundoff-generated signals for these known zero pairs. No near-zero
+distance is otherwise replaced by zero or by a positive tolerance.
+
+Verification
+------------
+Run from the project root:
+
+    python validation/check_resolution.py
+
+The script uses NumPy and SciPy, checks the scalar absolute-consistency
+counterexample, evaluates noncommuting paths with known perturbations using
+independent SciPy distance calculations for both metrics, exercises uniform and
+pointwise bounds, and checks spectral and signal-resolution failures. It writes
+validation/resolution_api_check.json. These are deterministic mathematical and
+software checks, not new empirical results or estimated statistical coverage.

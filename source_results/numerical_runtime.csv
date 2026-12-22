@@ -1,0 +1,46 @@
+n,w,M,trajectory_matrices,implementation,replication,seconds,timing_scope,blas_threads
+12,126,60,120,production,0,0.012681429000167554,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,production,1,0.013256813999760197,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,production,2,0.010398256999906152,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,production,3,0.010837844999969093,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,production,4,0.010012776000166923,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,competent_reference,0,0.02541073000020333,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,competent_reference,1,0.02766638100001728,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,competent_reference,2,0.027699238999957743,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,competent_reference,3,0.028902077000111603,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,competent_reference,4,0.03408138800023153,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+12,126,60,120,production_estimation,0,0.0026894469997387205,LW covariance and correlation estimation only,1
+12,126,60,120,production_estimation,1,0.003653218999716046,LW covariance and correlation estimation only,1
+12,126,60,120,production_estimation,2,0.002436785999634594,LW covariance and correlation estimation only,1
+12,126,60,120,production_estimation,3,0.0025229480002053606,LW covariance and correlation estimation only,1
+12,126,60,120,production_estimation,4,0.003801718999966397,LW covariance and correlation estimation only,1
+49,126,60,120,production,0,0.15585100199996305,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,production,1,0.15222942499985948,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,production,2,0.16049591399996643,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,production,3,0.17589852599985534,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,production,4,0.1705423260000316,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,competent_reference,0,0.13754187099993942,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,competent_reference,1,0.13134177199981423,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,competent_reference,2,0.13382765799997287,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,competent_reference,3,0.13230875199997172,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,competent_reference,4,0.13790963999963424,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+49,126,60,120,production_estimation,0,0.0152216659998885,LW covariance and correlation estimation only,1
+49,126,60,120,production_estimation,1,0.012077692999810097,LW covariance and correlation estimation only,1
+49,126,60,120,production_estimation,2,0.011623030999999173,LW covariance and correlation estimation only,1
+49,126,60,120,production_estimation,3,0.011864061999858677,LW covariance and correlation estimation only,1
+49,126,60,120,production_estimation,4,0.011652868000055605,LW covariance and correlation estimation only,1
+100,126,60,120,production,0,0.6702066459997695,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,production,1,0.6736647660000017,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,production,2,0.662969914000314,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,production,3,0.6739097800000309,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,production,4,0.6647995010002887,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,competent_reference,0,0.573581385000125,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,competent_reference,1,0.4858401250003226,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,competent_reference,2,0.49407065299965325,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,competent_reference,3,0.4877401210001153,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,competent_reference,4,0.5027018310001949,"geometry only, all 3 metrics and 5 lags; covariance estimation excluded",1
+100,126,60,120,production_estimation,0,0.029179016999933083,LW covariance and correlation estimation only,1
+100,126,60,120,production_estimation,1,0.025624748999689473,LW covariance and correlation estimation only,1
+100,126,60,120,production_estimation,2,0.02737223600024663,LW covariance and correlation estimation only,1
+100,126,60,120,production_estimation,3,0.029021244999967166,LW covariance and correlation estimation only,1
+100,126,60,120,production_estimation,4,0.026965217999986635,LW covariance and correlation estimation only,1
