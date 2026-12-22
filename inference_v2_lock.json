@@ -1,5 +1,0 @@
-{
-  "sha256": "48e34b0293592ab22d3c0960ef97bc546081f15c040e9b51727364fc7efaabe3",
-  "locked_utc": "2026-12-03T21:13:37.457719+00:00",
-  "status": "Fixed before final experiment execution; numerical implementation checks do not select inferential settings."
-}
